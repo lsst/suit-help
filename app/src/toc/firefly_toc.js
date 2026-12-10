@@ -53,6 +53,11 @@ const toc_overview = {
             href: 'firefly/overview.html#layout',
         },
         {
+            id: 'overview.server',
+            title: 'Firefly Server',
+            href: 'firefly/overview.html#server',
+        },
+        {
             id: 'overview.login',
             title: 'User Login',
             href: 'firefly/overview.html#login',
@@ -161,18 +166,18 @@ const toc_download = {
         {
             id: 'download.bgmon',
             title: 'Background Monitor',
-            href: 'firefly/download.html#bgmon',
+            href: 'firefly/jobmon.html',
         },
         {
             id: 'basics.bgmon',
             title: 'Background Monitor',
-            href: 'firefly/download.html#bgmon',
+            href: 'firefly/jobmon.html',
             hidden: true,
         },
         {
             id: 'basics.bgJobInfo',
             title: 'Background Job Info',
-            href: 'firefly/download.html#bgmon',
+            href: 'firefly/jobmon.html',
             hidden: true,
         },
     ]
@@ -234,32 +239,15 @@ const toc_images = {
     href: 'firefly/images.html',
     items: [
         {
-            id: 'basics.three-color',
-            title: 'Making 3-color Images',
-            href: 'firefly/images.html#3-color',
-            hidden: true,
-        },
-        {
             id: 'basics.hips',
             title: 'HiPS Images',
             href: 'firefly/images.html#hips',
             hidden: true,
         },
         {
-            id: 'basics.searching',
-            title: 'Loading Images',
-            href: 'firefly/images.html#searching',
-            hidden: true,
-        },
-        {
-            id: 'images.loading',
-            title: 'Loading Images',
-            href: 'firefly/images.html#searching',
-        },
-        {
-            id: 'images.three-color',
-            title: 'Making 3-color Images',
-            href: 'firefly/images.html#3-color',
+            id: 'images.fits',
+            title: 'FITS Images: Information',
+            href: 'firefly/images.html#fits',
         },
         {
             id: 'images.hips',
@@ -274,7 +262,7 @@ const toc_images = {
         {
             id: 'images.adding',
             title: 'Adding new Images',
-            href: 'firefly/images.html#adding',
+            href: 'firefly/othersearches.html#adding',
         },
         {
             id: 'images.coverage',
@@ -285,6 +273,11 @@ const toc_images = {
             id: 'images.upperleft',
             title: 'Upper Left HiPS menus',
             href: 'firefly/images.html#upperleft',
+        },
+        {
+            id: 'images.asdf',
+            title: 'ASDF files: Information',
+            href: 'firefly/images.html#asdf',
         },
     ]
 };
@@ -401,6 +394,17 @@ const toc_visualization = {
             href: 'firefly/visualization.html#imageinfo',
         },
         {
+            id: 'visualization.withinfile',
+            title: 'Navigating Within a FITS (or HiPS) File',
+            href: 'firefly/visualization.html#withinfile',
+        },
+        {
+            id: 'visualization.cubes',
+            title: 'Image Cubes: Stepping Through Planes',
+            href: 'firefly/visualization.html#cubes',
+            hidden: true,
+        },
+        {
             id: 'visualization.breakingout',
             title: 'Breaking Out of the Pane',
             href: 'firefly/visualization.html#breakingout',
@@ -442,6 +446,11 @@ const toc_visualization = {
             href: 'firefly/visualization.html#extraction',
         },
         {
+            id: 'visualization.hipsdebug',
+            title: 'HiPS Debug',
+            href: 'firefly/visualization.html#hipsdebug',
+        },
+        {
             id: 'visualization.selectregion',
             title: 'Region Selection',
             href: 'firefly/visualization.html#selectregion',
@@ -449,7 +458,7 @@ const toc_visualization = {
         {
             id: 'visualization.hipsViewer',
             title: 'Specific HiPS Features',
-            href: 'firefly/visualization.html#hipsViewer',
+            href: 'firefly/visualization.html#fitsViewer',
             hidden: true,
         },
         {
@@ -460,7 +469,7 @@ const toc_visualization = {
         {
             id: 'visualization.changehips',
             title: 'Change HiPS',
-            href: 'firefly/visualization.html#changehips',
+            href: 'firefly/images.html#changehips',
             hidden: true,
         },
     ]
@@ -544,19 +553,14 @@ const toc_catalogs = {
     items: [
         {
             id: 'catalogs.catalogs',
-            title: 'IRSA Catalogs',
-            href: 'firefly/catalogs.html#catalogs',
+            title: 'Catalogs',
+            href: 'firefly/catalogs.html#intro',
             hidden: true,
         },
         {
             id: 'catalogs.intro',
             title: 'Introduction',
             href: 'firefly/catalogs.html#intro',
-        },
-        {
-            id: 'catalogs.irsacatalogs',
-            title: 'IRSA Catalogs',
-            href: 'firefly/catalogs.html#irsacatalogs',
         },
         {
             id: 'catalogs.interacting',
@@ -575,81 +579,249 @@ const toc_catalogs = {
         },
     ]
 };
+const toc_sia = {
+    id: 'sia',
+    title: 'SIAv2',
+    href: 'firefly/siav2.html',
+    items: [
+        {
+            id: 'sia.intro',
+            title: 'Introduction',
+            href: 'firefly/siav2.html#intro',
+        },
+        {
+            id: 'sia.overview',
+            title: 'SIA Overview',
+            href: 'firefly/siav2.html#sia',
+        },
+        {
+            id: 'sia.constraints',
+            title: 'Constraints',
+            href: 'firefly/siav2.html#constraints',
+        },
+    ]
+};
+
+const toc_target = {
+    id: 'target',
+    title: 'Targets',
+    href: 'firefly/target.html',
+    items: [
+        {
+            id: 'target.name',
+            title: 'Target Name',
+            href: 'firefly/target.html#name',
+        },
+        {
+            id: 'target.interactivetarget',
+            title: 'Interactive Target',
+            href: 'firefly/target.html#interactivetarget',
+        },
+        {
+            id: 'target.list',
+            title: 'Target List',
+            href: 'firefly/target.html#list',
+        },
+        {
+            id: 'SearchRefinementTool',
+            title: 'Interactive Target Refinement',
+            href: 'firefly/target.html#interactivetarget',
+            hidden: true,
+        },
+        {
+            id: 'othersearches.interactivetarget',
+            title: 'Interactive Target Refinement',
+            href: 'firefly/target.html#interactivetarget',
+            hidden: true,
+        },
+    ]
+};
+
+
+
+const toc_tap = {
+    id: 'tap',
+    title: 'TAP Searches',
+    href: 'firefly/tap.html',
+    items: [
+        {
+            id: 'tap.intro',
+            title: 'Introduction',
+            href: 'firefly/tap.html#intro',
+        },
+        {
+            id: 'tap.tap',
+            title: 'General TAP',
+            href: 'firefly/tap.html#tap',
+        },
+        {
+            id: 'tap.moretables',
+            title: 'Selecting Tables',
+            href: 'firefly/tap.html#moretables',
+        },
+        {
+            id: 'tap.obstap',
+            title: 'ObsTAP',
+            href: 'firefly/tap.html#obstap',
+        },
+        {
+            id: 'tap.moreconstraints',
+            title: 'TAP Constraints',
+            href: 'firefly/tap.html#moreconstraints',
+        },
+        {
+            id: 'tap.moreconstraints2',
+            title: 'ObsCore Constraints',
+            href: 'firefly/tap.html#moreconstraints2',
+        },
+        {
+            id: 'tap.adql',
+            title: 'ADQL',
+            href: 'firefly/tap.html#adql',
+        },
+        {
+            id: 'tapSearches.form',
+            title: 'VO TAP Search Form',
+            href: 'firefly/tap.html#tapSearches.form',
+            hidden: true,
+        },
+        {
+            id: 'tapSearches.tapService',
+            title: 'Select TAP Service',
+            href: 'firefly/tap.html#tapSearches.tapService',
+            hidden: true,
+        },
+        {
+            id: 'tapSearches.selectBy',
+            title: 'Select Query Type',
+            href: 'firefly/tap.html#tapSearches.selectBy',
+            hidden: true,
+        },
+        {
+            id: 'tapSearches.selectTable',
+            title: 'Select Table',
+            href: 'firefly/tap.html#moretables',
+            hidden: true,
+        },
+        {
+            id: 'tapSearches.constraints',
+            title: 'Enter Constraints',
+            href: 'firefly/tap.html#moreconstraints',
+            hidden: true,
+        },
+        {
+            id: 'tapSearches.spatial',
+            title: 'Spatial Constraints',
+            href: 'firefly/tap.html#tapSearches.spatial',
+            hidden: true,
+        },
+        {
+            id: 'tapSearches.temporal',
+            title: 'Temporal Constraints',
+            href: 'firefly/tap.html#tapSearches.temporal',
+            hidden: true,
+        },
+        {
+            id: 'tapSearches.obsCore',
+            title: 'Observation Type and Source',
+            href: 'firefly/tap.html#tapSearches.obsCore',
+            hidden: true,
+        },
+        {
+            id: 'tapSearches.location',
+            title: 'Location',
+            href: 'firefly/tap.html#tapSearches.location',
+            hidden: true,
+        },
+        {
+            id: 'tapSearches.exposure',
+            title: 'Timing',
+            href: 'firefly/tap.html#tapSearches.exposure',
+            hidden: true,
+        },
+        {
+            id: 'tapSearches.wavelength',
+            title: 'Spectral Coverage',
+            href: 'firefly/tap.html#tapSearches.wavelength',
+            hidden: true,
+        },
+        {
+            id: 'tapSearches.adql',
+            title: 'ADQL',
+            href: 'firefly/tap.html#adql',
+            hidden: true,
+        },
+        {
+            id: 'hips.VisualSelection',
+            title: 'VO TAP Search',
+            href: 'firefly/target.html#hips.visualselection',
+            hidden: true,
+        },
+    ]
+};
 const toc_othersearches = {
     id: 'othersearches',
     title: 'Other Searches',
     href: 'firefly/othersearches.html',
     items: [
         {
-            id: 'tapSearches.form',
-            title: 'VO TAP Search Form',
-            href: 'firefly/othersearches.html#tapSearches.form',
+            id: 'basics.three-color',
+            title: 'Making 3-color Images',
+            href: 'firefly/othersearches.html#3-color',
             hidden: true,
         },
         {
-            id: 'tapSearches.tapService',
-            title: 'Select TAP Service',
-            href: 'firefly/othersearches.html#tapSearches.tapService',
+            id: 'irsa.three-color',
+            title: 'Making 3-color Images',
+            href: 'firefly/othersearches.html#3-color',
             hidden: true,
         },
         {
-            id: 'tapSearches.selectBy',
-            title: 'Select Query Type',
-            href: 'firefly/othersearches.html#tapSearches.selectBy',
+            id: 'basics.searching',
+            title: 'Loading Images',
+            href: 'firefly/othersearches.html#searching',
             hidden: true,
         },
         {
-            id: 'tapSearches.selectTable',
-            title: 'Select Table',
-            href: 'firefly/othersearches.html#tapSearches.selectTable',
+            id: 'irsa.loading',
+            title: 'Loading Images',
+            href: 'firefly/othersearches.html#searching',
+        },
+        {
+            id: 'irsa.three-color',
+            title: 'Making 3-color Images',
+            href: 'firefly/othersearches.html#3-color',
+        },
+        {
+            id: 'othersearches.adding',
+            title: 'Adding New Images',
+            href: 'firefly/othersearches.html#adding',
+        },
+        {
+            id: 'irsa.siav2',
+            title: 'SIAv2',
+            href: 'firefly/othersearches.html#siav2',
+        },
+        {
+            id: 'othersearches.irsacatalogs',
+            title: 'IRSA Catalogs',
+            href: 'firefly/othersearches.html#irsacatalogs',
+        },
+        {
+            id: 'othersearches.voscs',
+            title: 'Catalogs (SCS)',
+            href: 'firefly/othersearches.html#voscs',
+        },
+        {
+            id: 'catalogs.vo',
+            title: 'VO SCS Search',
+            href: 'firefly/othersearches.html#voscs',
             hidden: true,
         },
         {
-            id: 'tapSearches.constraints',
-            title: 'Enter Constraints',
-            href: 'firefly/othersearches.html#tapSearches.constraints',
-            hidden: true,
-        },
-        {
-            id: 'tapSearches.spatial',
-            title: 'Spatial Constraints',
-            href: 'firefly/othersearches.html#tapSearches.spatial',
-            hidden: true,
-        },
-        {
-            id: 'tapSearches.temporal',
-            title: 'Temporal Constraints',
-            href: 'firefly/othersearches.html#tapSearches.temporal',
-            hidden: true,
-        },
-        {
-            id: 'tapSearches.obsCore',
-            title: 'Observation Type and Source',
-            href: 'firefly/othersearches.html#tapSearches.obsCore',
-            hidden: true,
-        },
-        {
-            id: 'tapSearches.location',
-            title: 'Location',
-            href: 'firefly/othersearches.html#tapSearches.location',
-            hidden: true,
-        },
-        {
-            id: 'tapSearches.exposure',
-            title: 'Timing',
-            href: 'firefly/othersearches.html#tapSearches.exposure',
-            hidden: true,
-        },
-        {
-            id: 'tapSearches.wavelength',
-            title: 'Spectral Coverage',
-            href: 'firefly/othersearches.html#tapSearches.wavelength',
-            hidden: true,
-        },
-        {
-            id: 'tapSearches.adql',
-            title: 'ADQL',
-            href: 'firefly/othersearches.html#tapSearches.adql',
+            id: 'catalogs.voscs',
+            title: 'VO SCS Search',
+            href: 'firefly/othersearches.html#voscs',
             hidden: true,
         },
         {
@@ -665,68 +837,9 @@ const toc_othersearches = {
             hidden: true,
         },
         {
-            id: 'SearchRefinementTool',
-            title: 'Interactive Target Refinement',
-            href: 'firefly/othersearches.html#interactivetarget',
-            hidden: true,
-        },
-        {
-            id: 'othersearches.intro',
-            title: 'Introduction',
-            href: 'firefly/othersearches.html#intro',
-        },
-        {
-            id: 'othersearches.interactivetarget',
-            title: 'Interactive Target Refinement',
-            href: 'firefly/othersearches.html#interactivetarget',
-        },
-        {
-            id: 'othersearches.moreconstraints',
-            title: 'VO TAP Constraints',
-            href: 'firefly/othersearches.html#moreconstraints',
-        },
-        {
-            id: 'othersearches.moreconstraints2',
-            title: 'VO ObsCore Constraints',
-            href: 'firefly/othersearches.html#moreconstraints2',
-        },
-        {
-            id: 'othersearches.irsavotap',
-            title: 'VO TAP Search',
-            href: 'firefly/othersearches.html#irsavotap',
-        },
-        {
-            id: 'othersearches.obscore',
-            title: 'ObsCore Search',
-            href: 'firefly/othersearches.html#obscore',
-        },
-        {
             id: 'othersearches.nedcatalogs',
             title: 'NED Objects',
             href: 'firefly/othersearches.html#nedcatalogs',
-        },
-        {
-            id: 'othersearches.voscs',
-            title: 'VO SCS',
-            href: 'firefly/othersearches.html#voscs',
-        },
-        {
-            id: 'hips.VisualSelection',
-            title: 'VO TAP Search',
-            href: 'firefly/othersearches.html#hips.visualselection',
-            hidden: true,
-        },
-        {
-            id: 'catalogs.vo',
-            title: 'VO SCS Search',
-            href: 'firefly/othersearches.html#voscs',
-            hidden: true,
-        },
-        {
-            id: 'catalogs.voscs',
-            title: 'VO SCS Search',
-            href: 'firefly/othersearches.html#voscs',
-            hidden: true,
         },
     ]
 };
@@ -756,6 +869,11 @@ export const toc_plots = {
             id: 'plots.linking',
             title: 'Plot Linking',
             href: 'firefly/plots.html#linking'
+        },
+        {
+            id: 'plots.zooming',
+            title: 'Plot Zooming',
+            href: 'firefly/plots.html#zooming'
         },
         {
             id: 'plots.changing',
@@ -818,6 +936,11 @@ export const toc_plots = {
             hidden: true,
         },
         {
+            id: 'plots.combining',
+            title: 'Combining Plots',
+            href: 'firefly/plots.html#combining',
+        },
+        {
             id: 'plots.example',
             title: 'Example Plots',
             href: 'firefly/plots.html#example',
@@ -846,11 +969,6 @@ export const toc_spectra = {
             href: 'firefly/spectra.html#plotting',
         },
         {
-            id: 'spectra.redshifting',
-            title: 'Redshifting Spectra',
-            href: 'firefly/spectra.html#redshifting',
-        },
-        {
             id: 'spectra.overplotting',
             title: 'Overplotting Spectra',
             href: 'firefly/spectra.html#overplotting',
@@ -859,6 +977,16 @@ export const toc_spectra = {
             id: 'spectra.combining',
             title: 'Combining Spectra',
             href: 'firefly/spectra.html#combining',
+        },
+        {
+            id: 'spectra.linelists',
+            title: 'Line Lists',
+            href: 'firefly/spectra.html#linelists',
+        },
+        {
+            id: 'spectra.redshifting',
+            title: 'Redshifting Spectra',
+            href: 'firefly/spectra.html#redshifting',
         },
     ]
 };
@@ -874,10 +1002,13 @@ export const toc_spectra = {
 export const fireflyToc = [
     toc_about,
     toc_overview,
-    toc_images,
-    toc_visualization,
+    toc_target, 
+    toc_tap,
     toc_tables,
     toc_catalogs,
+    toc_sia,
+    toc_images,
+    toc_visualization,
     toc_othersearches,
     toc_plots,
     toc_spectra,
